@@ -18,12 +18,14 @@ export SMARTY_PANTS_API_KEY="your-smarty-pants-api-key"
 
 ## CURL Quick Start 
 
+```bash
 curl -sS -X POST "[https://smarty-pants.io/scan](https://smarty-pants.io/scan)" \
   -H "Content-Type: application/json" \
   -H "X-API-Key: ${SMARTY_PANTS_API_KEY}" \
   -d '{
     "url": "[https://example-suspicious-login.com](https://example-suspicious-login.com)"
   }'
+```
 
 
 Please reach out with any issues: ops@smarty-pants.ai
