@@ -2,14 +2,14 @@
 Connection templates and example agents for Smarty-Pants.AI sub-50ms URL threat detection.
 # Smarty-Pants.AI — Connection Templates & Example Agents
 
-Sub-50ms malicious URL detection—MCP configs, REST examples, and sample AI agents for **Smarty-Pants.AI**[cite: 1].
+Sub-50ms malicious URL detection—MCP configs, REST examples, and sample AI agents for **Smarty-Pants.AI**.
 
 Instead of relying solely on slow, reactive blocklists, Smarty-Pants.AI evaluates URLs and behavioral/network signals to return structured, machine-readable verdicts and plain-English reasoning—helping both human teams and autonomous AI agents avoid malicious links before clicking[cite: 1].
 
 ## Getting an API Key
 
 1. Sign up for a free account at **[smarty-pants.ai](https://smarty-pants.ai)** and generate an API key from your dashboard.
-2. Start on the free tier with **1,000 free scans/month** (no credit card required)[cite: 1].
+2. Start on the free tier with **1,000 free scans/month** (no credit card required).
 3. Export your key in your local shell environment:
 
 ```bash
