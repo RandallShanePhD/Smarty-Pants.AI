@@ -1,5 +1,5 @@
 # Smarty-Pants.AI
-Connection templates and example agents for Smarty-Pants.AI sub-50ms URL threat detection.
+Connection templates and example agents for Smarty-Pants.AI sub-5ms URL threat detection.
 # Smarty-Pants.AI — Connection Templates & Example Agents
 
 Sub-50ms malicious URL detection—MCP configs, REST examples, and sample AI agents for **Smarty-Pants.AI**.
