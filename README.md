@@ -2,7 +2,7 @@
 Connection templates and example agents for Smarty-Pants.AI sub-5ms URL threat detection.
 # Smarty-Pants.AI — Connection Templates & Example Agents
 
-Sub-50ms malicious URL detection—MCP configs, REST examples, and sample AI agents for **Smarty-Pants.AI**.
+Sub-5ms malicious URL detection—MCP configs, REST examples, and sample AI agents for **Smarty-Pants.AI**.
 
 Instead of relying solely on slow, reactive blocklists, Smarty-Pants.AI evaluates URLs and behavioral/network signals to return structured, machine-readable verdicts and plain-English reasoning—helping both human teams and autonomous AI agents avoid malicious links before clicking[cite: 1].
 
