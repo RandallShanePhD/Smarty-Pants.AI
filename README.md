@@ -36,6 +36,7 @@ curl -sS -X POST "https://smarty-pants.io/scan" \
 
 Connect MCP-compatible clients (such as Claude, Gemini, Cursor, or VS Code) directly to the hosted Smarty-Pants.AI MCP server at **`https://smarty-pants.io/mcp`** using your `X-API-Key` header.
 
+
 ### Available MCP Tools
 
 * **`scan_url`**: Scan a single URL for phishing or malware risk (`url`, plus an optional `temperature` decision threshold from `0.0` to `1.0` where higher is stricter).
