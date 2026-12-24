@@ -1,0 +1,23 @@
+{
+  "name": "smarty-pants-ai",
+  "version": "1.0.0",
+  "description": "Score links for phishing and malware risk before you or your agent opens them, without visiting the page.",
+  "author": { "name": "Smarty-Pants.AI", "email": "ops@smarty-pants.ai" },
+  "homepage": "https://smarty-pants.ai/mcp",
+  "repository": "https://github.com/RandallShanePhD/Smarty-Pants.AI",
+  "license": "MIT",
+  "keywords": ["security", "phishing", "malware", "url-scanning", "mcp"],
+  "logo": "assets/logo.png",
+  "mcpServers": "./.mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "SMARTY_PANTS_API_KEY": {
+        "type": "string",
+        "title": "Smarty-Pants.AI API key",
+        "description": "Free key from https://smarty-pants.ai (1,000 scans a month)."
+      }
+    },
+    "required": ["SMARTY_PANTS_API_KEY"]
+  }
+}

@@ -62,6 +62,12 @@ Add the remote MCP server with your API key header in your client's MCP configur
 }
 ```
 
+### Cursor Plugin and Cline
+
+This repository is also a Cursor plugin: `.cursor-plugin/plugin.json` describes it and `.mcp.json` holds the server connection. It reads your key from `SMARTY_PANTS_API_KEY`, and no key is stored here.
+
+For Cline, ask it to follow [`llms-install.md`](llms-install.md).
+
 ## Connecting via REST API
 
 Call the REST API directly from any HTTP client, backend service, email gateway, or SOC pipeline using `https://smarty-pants.io` and your `X-API-Key` header.
