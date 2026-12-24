@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "smarty-pants-ai": {
+      "type": "http",
+      "url": "https://smarty-pants.io/mcp",
+      "headers": {
+        "X-API-Key": "${SMARTY_PANTS_API_KEY}"
+      }
+    }
+  }
+}
