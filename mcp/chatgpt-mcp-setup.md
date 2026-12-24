@@ -38,14 +38,13 @@ on Windows).
 
 ### Add through the app
 
-1. Open **Settings → MCP servers** (some versions show this under
-   **Settings → Connectors → Advanced**).
-2. Add a server:
+1. Open **Settings → MCP servers** and select **Add server**.
+2. Enter these details:
    - Name: `smartypants`
    - Transport: **Streamable HTTP**
    - URL: `https://smarty-pants.io/mcp`
    - Authentication: **Bearer token**, value: your SmartyPants API key
-3. Save and restart the app.
+3. Save, then select **Restart**.
 4. Type `/mcp` in the composer to confirm the server and its tools are listed.
 
 If your version has no token field, use the config file below.
@@ -158,7 +157,7 @@ If you use a static header instead of a bearer-token env var, add the
 
 ChatGPT web custom MCP servers are added at `chatgpt.com/plugins`:
 
-1. Open **Plugins** and click **+** to add a custom MCP server.
+1. Open **Plugins**, click **+**, then choose **Add custom MCP server**.
 2. Enter `https://smarty-pants.io/mcp` and choose the authentication method.
 
 The available choices are:

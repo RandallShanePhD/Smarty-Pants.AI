@@ -111,7 +111,8 @@ Start `claude`, run `/mcp` to confirm the server is connected, then ask:
 Use this for the web app, desktop app, and mobile. Connectors added on your
 account follow you across those surfaces.
 
-1. Open **Customize → Connectors** (older builds: **Settings → Connectors**).
+1. Click **Plugins** in the left sidebar. If your sidebar shows **Customize**
+   instead, open **Customize → Connectors**.
 2. Choose **Add → Add custom connector**.
 3. Set:
    - **Name:** `SmartyPants`
