@@ -1,6 +1,6 @@
 # Smarty-Pants.AI — Agentic Malicious URL & Phishing Detection MCP Server
 
-Sub-millisecond to sub-50ms **malicious URL detection**, **phishing link scanning**, and **agentic URL threat intelligence** for AI workflows, security teams, and developers.
+Sub-millisecond to sub-5ms **malicious URL detection**, **phishing link scanning**, and **agentic URL threat intelligence** for AI workflows, security teams, and developers.
 
 Instead of relying solely on slow, reactive blocklists, **Smarty-Pants.AI** evaluates 88 latent signals in each URL—including its structure, wording, brand names, host, and domain popularity—using a bespoke decision model to return a calibrated risk score and a malicious-or-not verdict before anyone or any autonomous agent clicks a link.
 
