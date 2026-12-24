@@ -6,22 +6,23 @@ This guide shows how to connect Claude to the SmartyPants MCP server.
 | --- | --- |
 | Server URL | `https://smarty-pants.io/mcp` |
 | Transport | Streamable HTTP (stateless) |
-| Authentication | Your SmartyPants API key: `Authorization: Bearer <key>` or `X-API-Key: <key>` |
+| Authentication | Sign in with your SmartyPants email and password, or send your API key: `Authorization: Bearer <key>` or `X-API-Key: <key>` |
 | Tools | `scan_url`, `scan_urls`, `get_usage` |
 
 ## Which Claude should I use?
 
-| Claude surface | Works with an API-key header? | How |
-| --- | --- | --- |
-| **Claude Code** | Yes | `claude mcp add --transport http ... --header ...` |
-| **Claude.ai web / Claude Desktop (connectors UI)** | Yes, on every plan | Add a custom connector, choose **API key**, paste the key |
-| **Claude Desktop (fallback)** | Yes | Run the local `mcp-remote` bridge from `claude_desktop_config.json` |
-| **Claude mobile** | Follows the claude.ai connector | Same connector as web |
+| Claude surface | Sign in | API key | How |
+| --- | --- | --- | --- |
+| **Claude Code** | Yes | Yes | `claude mcp add --transport http ...`, then `claude mcp login`, or add `--header ...` |
+| **Claude.ai web / Claude Desktop (connectors UI)** | Yes | Yes | Add a custom connector and sign in, or choose **API key** and paste the key |
+| **Claude Desktop (fallback)** | No | Yes | Run the local `mcp-remote` bridge from `claude_desktop_config.json` |
+| **Claude mobile** | Follows the claude.ai connector | Follows the claude.ai connector | Same connector as web |
 
 ## Before you start
 
-- A SmartyPants account and an active **24-character API key**.
-- The key's plan must have scans left this month. Every URL scanned counts against
+- A SmartyPants account. Sign in with its email and password, or use its active
+  **24-character API key**.
+- The account's plan must have scans left this month. Every URL scanned counts against
   the account's monthly allowance.
 - The server must be reachable at `https://smarty-pants.io/mcp` over public HTTPS.
   Claude.ai and the Claude Desktop connector connect **from Anthropic's cloud**,
@@ -31,9 +32,20 @@ This guide shows how to connect Claude to the SmartyPants MCP server.
 
 ## Option 1: Claude Code (recommended for developers)
 
-Claude Code supports remote HTTP MCP servers and static request headers directly.
+Claude Code supports remote HTTP MCP servers, sign-in, and static request headers
+directly.
 
-### Add it with the CLI
+### Add it and sign in
+
+```bash
+claude mcp add --transport http smartypants --scope user https://smarty-pants.io/mcp
+claude mcp login smartypants
+```
+
+Your browser opens a SmartyPants page. Enter your SmartyPants email and password
+there, then click **Approve**. You can also sign in from `/mcp` inside a session.
+
+### Add it with an API key
 
 ```bash
 claude mcp add --transport http smartypants https://smarty-pants.io/mcp \
@@ -111,6 +123,29 @@ Start `claude`, run `/mcp` to confirm the server is connected, then ask:
 Use this for the web app, desktop app, and mobile. Connectors added on your
 account follow you across those surfaces.
 
+### Sign in (recommended)
+
+1. If you already have a SmartyPants connector that uses an API key, remove it
+   first.
+2. Click **Plugins** in the left sidebar, then choose **Add → Add custom
+   connector**. If your sidebar shows **Customize** instead, open
+   **Customize → Connectors** first.
+3. Enter `https://smarty-pants.io/mcp` as the server URL and name it
+   `SmartyPants`.
+4. For the sign-in method, keep **OAuth**. If you see boxes for a client ID and
+   secret, leave them blank. Click **Add**.
+5. When Claude shows **Connect**, click it. A SmartyPants page opens in your
+   browser. Enter your SmartyPants email and password there, then click
+   **Approve**.
+6. In a chat, click **+ → Connectors**, turn on **SmartyPants**, and allow the
+   tool calls.
+
+You enter your password only on `smarty-pants.io`. Claude never sees your
+password or your API key. On Team and Enterprise plans, an Owner adds the
+connector once and each member signs in with their own SmartyPants account.
+
+### Use an API key instead
+
 1. Click **Plugins** in the left sidebar. If your sidebar shows **Customize**
    instead, open **Customize → Connectors**.
 2. Choose **Add → Add custom connector**.
@@ -132,15 +167,14 @@ account follow you across those surfaces.
 7. In a chat, click **+ → Connectors**, turn on **SmartyPants**, and allow the
    tool calls.
 
-Important caveats:
+Important caveats for API keys:
 
 - If your dialog offers **API key**, do not choose **No sign-in**: that hides the
   place to enter a header.
 - On Team and Enterprise plans, an Owner adds the connector for the organization.
 - A connector's request header is a **single stored credential**. If several
   people share one organization connector, they all share one API key and one
-  usage allowance. For per-person keys, each person should add their own
-  connector.
+  usage allowance. For per-person usage, have each person sign in instead.
 - Authentication settings cannot be edited after the connector is added. To
   change the key, remove the connector and add it again.
 - Claude rejects servers on `localhost` or private IPs because it connects from
@@ -246,6 +280,7 @@ Result fields:
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
+| Claude asks you to sign in again, or sign-in fails | The connection expired, or the password was reset or mistyped | Disconnect the connector and connect again; after several failed attempts, sign-in pauses for up to 15 minutes |
 | `Authentication failed: missing API key` | No `Authorization` / `X-API-Key` header | Add the header; in the web connector choose **API key** |
 | `Authentication failed: invalid API key` | Wrong key, revoked key, or key not found | Check the 24-character key and that the account is active |
 | `401` / `403` | Malformed `Authorization` value | Enter `Bearer YOUR_API_KEY` with the space, or use `X-API-Key` |
@@ -268,8 +303,9 @@ Result fields:
   `.mcp.json` and `env` in Desktop configs.
 - Revoke and rotate a key if it leaks. Removing the connector or MCP entry does
   not revoke the key.
-- The web connector’s request header is a fixed shared credential. Per-user
-  authentication requires OAuth, which this server does not implement.
+- The web connector’s request header is a fixed shared credential. Use sign-in
+  when each person needs their own account.
+- Resetting your SmartyPants password signs out every connected app.
 - The MCP server does not cache scan results and does not retry POSTs, so usage
   is counted exactly once per scan request.
 - Only `/mcp` is exposed publicly; `/health` and `/ready` are internal probes.

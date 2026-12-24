@@ -6,7 +6,7 @@ This guide connects ChatGPT to the SmartyPants MCP server.
 | --- | --- |
 | Server URL | `https://smarty-pants.io/mcp` |
 | Transport | Streamable HTTP (stateless) |
-| Authentication | `Authorization: Bearer <24-character API key>` or `X-API-Key: <key>` |
+| Authentication | Sign in (ChatGPT web), or `Authorization: Bearer <24-character API key>` or `X-API-Key: <key>` |
 | Tools | `scan_url`, `scan_urls`, `get_usage` |
 
 ## Which ChatGPT surface should I use?
@@ -15,17 +15,16 @@ This guide connects ChatGPT to the SmartyPants MCP server.
 | --- | --- | --- |
 | **ChatGPT desktop app** | Yes | Settings → MCP servers, or `~/.codex/config.toml` |
 | **Codex CLI / IDE extension** | Yes | `~/.codex/config.toml` or `codex mcp add` |
-| **ChatGPT web (Plugins)** | No — OAuth or no auth only | Needs an OAuth 2.1 front end |
+| **ChatGPT web (Plugins)** | No, sign in instead | Add a custom MCP server and sign in (Option 3) |
 | **OpenAI Responses API** | Yes | `mcp` tool with `headers` |
 | **OpenAI Agents SDK** | Yes | `MCPServerStreamableHttp` with `headers` |
 
-The important limitation: **ChatGPT on the web cannot send a fixed API-key
-header.** Its custom MCP server authentication choices are OAuth, no
-authentication, or either. The SmartyPants MCP server currently uses static
-API-key auth, so the web plugin path needs OAuth or an auth-injecting gateway.
-The desktop app and Codex path works today.
+**ChatGPT on the web cannot send a fixed API-key header.** Sign in with your
+SmartyPants email and password there instead. The desktop app and Codex use your
+API key.
 
-Have your SmartyPants API key ready before you start. Every scan counts against
+Have your SmartyPants API key ready before you start, or your email and password
+for ChatGPT web. Every scan counts against
 the account's monthly plan.
 
 ---
@@ -153,38 +152,23 @@ If you use a static header instead of a bearer-token env var, add the
 
 ---
 
-## Option 3: ChatGPT web (Plugins) — OAuth required
+## Option 3: ChatGPT web (Plugins), with sign-in
 
-ChatGPT web custom MCP servers are added at `chatgpt.com/plugins`:
+1. In a web browser, open `chatgpt.com/plugins`, click **+**, then choose
+   **Add custom MCP server**.
+2. Name it `SmartyPants` and enter `https://smarty-pants.io/mcp` as the server
+   URL.
+3. For authentication, choose **OAuth**. Leave any client ID and secret boxes
+   blank.
+4. Read the notice, select **I understand and want to continue**, then choose
+   **Create as a plugin**.
+5. Install the plugin. When ChatGPT asks you to connect, a SmartyPants page
+   opens. Enter your SmartyPants email and password there, then click
+   **Approve**.
+6. Start a new chat, type `@`, choose **SmartyPants**, and ask it to scan a link.
 
-1. Open **Plugins**, click **+**, then choose **Add custom MCP server**.
-2. Enter `https://smarty-pants.io/mcp` and choose the authentication method.
-
-The available choices are:
-
-- **OAuth**
-- **No authentication**
-- **OAuth or no authentication**
-
-There is **no static API-key or custom-header option**. OpenAI's plugin
-authentication documentation likewise states that ChatGPT cannot present custom
-API keys and expects OAuth 2.1 for authenticated servers. Because the
-SmartyPants MCP server requires a key:
-
-- **No authentication** connects without credentials and fails with `401`.
-- **OAuth** fails because the server does not advertise OAuth metadata.
-
-So ChatGPT web cannot connect directly today. Your options are:
-
-1. **Use the desktop app or Codex** (Option 1 or 2). This is the recommended path.
-2. **Add OAuth 2.1 to the server** (or run an OAuth front end). The front end must
-   support the MCP authorization flow (PKCE, plus DCR or a client ID/secret) and
-   map the signed-in user to their SmartyPants API key before forwarding the
-   request. Without per-user mapping, all users share one key and one quota.
-3. **Front the server with a gateway that injects a key**, and choose **No
-   authentication** in ChatGPT. This is not recommended: anyone who learns the
-   URL can spend your quota. If you must, use a dedicated low-quota key and
-   restrict access at the gateway.
+You enter your password only on `smarty-pants.io`. ChatGPT never sees your
+password or your API key.
 
 Other web-plugin notes:
 
@@ -286,7 +270,7 @@ a `params` mapping.
 | `env_http_headers` sends a bad token | Env var is missing `Bearer ` | Store the full value, including `Bearer ` |
 | `/mcp` shows no server | Config not loaded or URL wrong | Use Streamable HTTP and the exact URL; restart the app |
 | ChatGPT web cannot add the server | Plan/workspace restriction | Try desktop/Codex; ask a workspace admin |
-| ChatGPT web rejects the key | No static-header option | Use desktop/Codex, or add OAuth/gateway |
+| ChatGPT web has no place for the key | No static-header option | Choose **OAuth** and sign in, or use desktop/Codex |
 | Tool calls keep prompting | Client still requires approval | Approve them; these tools are annotated read-only but some clients may still prompt |
 | Tool times out | Default 60-second limit | Set `tool_timeout_sec = 240` |
 | `Invalid Host header` | Proxy forwarded an unexpected `Host` | Ensure `smarty-pants.io` is in `SP_MCP_ALLOWED_HOSTS` |
@@ -299,9 +283,8 @@ a `params` mapping.
   `chmod 600` config file; never commit it.
 - `bearer_token_env_var` is the cleanest Codex option: the key stays out of
   `config.toml` and Codex adds the `Bearer ` prefix.
-- ChatGPT web's OAuth or no-auth choices are per-connector, not per-user, unless
-  you add OAuth mapping. With a static key, usage cannot be attributed to
-  individual ChatGPT users.
+- With sign-in on ChatGPT web, scans count toward the account each person signs
+  in with. Resetting your SmartyPants password signs out every connected app.
 - Every `scan_url` and every URL in `scan_urls` counts as one scan against the
   account's monthly plan. `get_usage` is read-only.
 - Revoke and rotate a leaked key. Removing the MCP entry does not revoke it.
