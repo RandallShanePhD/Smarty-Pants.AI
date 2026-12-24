@@ -2,14 +2,16 @@
 
 Sub-millisecond to sub-50ms **malicious URL detection**, **phishing link scanning**, and **agentic URL threat intelligence** for AI workflows, security teams, and developers.
 
-Instead of relying solely on slow, reactive blocklists, **Smarty-Pants.AI** evaluates URLs across hundreds of latent signals—including content, redirects, certificates, and behavior—using a bespoke decision model to return calibrated risk scores, categories, and plain-English reasoning before anyone or any autonomous agent clicks a link.
+Instead of relying solely on slow, reactive blocklists, **Smarty-Pants.AI** evaluates 88 latent signals in each URL—including its structure, wording, brand names, host, and domain popularity—using a bespoke decision model to return a calibrated risk score and a malicious-or-not verdict before anyone or any autonomous agent clicks a link.
+
+A scan never opens the URL, so it does not check page content, redirects, or certificates.
 
 ## Why Smarty-Pants.AI
 
 * **Zero-day & proactive detection:** Catch brand-new phishing kits and malicious domains hours before traditional blocklists catch up.
-* **Low-latency verdicts:** REST API averages **1.28ms** per URL and the hosted MCP server averages **4.37ms** per URL, with streaming support for deeper agent investigations.
-* **Machine-readable & explainable:** Every verdict ships with structured probabilities/risk scores and clear evidence that human analysts and AI agents can act on directly.
-* **Built for scale:** Supports single URL checks, batch scanning (`/batch` up to 100 URLs or `scan_urls` via MCP), webhooks, and high-availability production pipelines.
+* **Low-latency verdicts:** REST API averages **1.28ms** per URL and the hosted MCP server averages **4.37ms** per URL.
+* **Machine-readable:** Every verdict is structured JSON with the probability, the decision threshold, and whether the model or a list rule decided, so human analysts and AI agents can act on it directly.
+* **Built for scale:** Supports single URL checks, batch scanning (`/batch` up to 100 URLs or `scan_urls` via MCP) and high-availability production pipelines.
 
 ## Getting an API Key
 
@@ -39,8 +41,8 @@ Connect MCP-compatible clients (such as Claude, Gemini, Cursor, or VS Code) dire
 
 ### Available MCP Tools
 
-* **`scan_url`**: Scan a single URL for phishing or malware risk (`url`, plus an optional `temperature` decision threshold from `0.0` to `1.0` where higher is stricter).
-* **`scan_urls`**: Scan multiple URLs in a single request (`urls`, plus an optional `temperature` decision threshold from `0.0` to `1.0`).
+* **`scan_url`**: Scan a single URL for phishing or malware risk (`url`, plus an optional `temperature` decision threshold from `0.0` to `1.0`; a lower value flags more URLs, a higher value flags fewer).
+* **`scan_urls`**: Scan multiple URLs in a single request (`urls`, plus the same optional `temperature`).
 * **`get_usage`**: Retrieve account monthly usage and remaining plan allowance for a given `year` and `month`.
 
 ### MCP Client Configuration Example
