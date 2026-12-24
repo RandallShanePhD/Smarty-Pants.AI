@@ -14,7 +14,7 @@ This guide shows how to connect Claude to the SmartyPants MCP server.
 | Claude surface | Works with an API-key header? | How |
 | --- | --- | --- |
 | **Claude Code** | Yes | `claude mcp add --transport http ... --header ...` |
-| **Claude.ai web / Claude Desktop (connectors UI)** | Yes, if your organization has the Request headers beta | Add a custom connector, choose **No sign-in**, add the header |
+| **Claude.ai web / Claude Desktop (connectors UI)** | Yes, on every plan | Add a custom connector, choose **API key**, paste the key |
 | **Claude Desktop (fallback)** | Yes | Run the local `mcp-remote` bridge from `claude_desktop_config.json` |
 | **Claude mobile** | Follows the claude.ai connector | Same connector as web |
 
@@ -116,10 +116,12 @@ account follow you across those surfaces.
 3. Set:
    - **Name:** `SmartyPants`
    - **MCP server URL:** `https://smarty-pants.io/mcp`
-4. For **Authentication**, choose **No sign-in** — the server uses an API key,
-   not OAuth.
-5. Open **Request headers** (under **Advanced** if your dialog is a single
-   screen) and add:
+4. For the sign-in method, choose **API key** and paste your 24-character key.
+5. Under **Send as**, choose **Authorization: Bearer**. Claude adds the word
+   `Bearer` for you, so enter the key alone.
+
+   If your dialog has no **API key** choice, choose **No sign-in**, open
+   **Request headers** (it may be under **Advanced**), and add:
    - **Header:** `Authorization`
    - **Value:** `Bearer YOUR_API_KEY` — include the word `Bearer` and the space
    - **Required:** on
@@ -131,13 +133,13 @@ account follow you across those surfaces.
 
 Important caveats:
 
-- **Request headers is a beta** available to a limited set of organizations. If
-  you do not see a **Request headers** section, your organization does not have
-  it yet. Use **Option 1 (Claude Code)** or **Option 3 (mcp-remote)** instead.
+- If your dialog offers **API key**, do not choose **No sign-in**: that hides the
+  place to enter a header.
+- On Team and Enterprise plans, an Owner adds the connector for the organization.
 - A connector's request header is a **single stored credential**. If several
   people share one organization connector, they all share one API key and one
   usage allowance. For per-person keys, each person should add their own
-  connector, or wait for OAuth support on this server.
+  connector.
 - Authentication settings cannot be edited after the connector is added. To
   change the key, remove the connector and add it again.
 - Claude rejects servers on `localhost` or private IPs because it connects from
@@ -149,7 +151,7 @@ Important caveats:
 
 ## Option 3: Claude Desktop via `mcp-remote` (static-header fallback)
 
-If the Request headers beta is not available, Claude Desktop can still reach the
+If you cannot add a custom connector, Claude Desktop can still reach the
 remote server through the `mcp-remote` bridge. The bridge runs locally and
 forwards requests (and the header) to `https://smarty-pants.io/mcp`.
 
@@ -243,19 +245,19 @@ Result fields:
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `Authentication failed: missing API key` | No `Authorization` / `X-API-Key` header | Add the header; in the web connector use **Request headers** |
+| `Authentication failed: missing API key` | No `Authorization` / `X-API-Key` header | Add the header; in the web connector choose **API key** |
 | `Authentication failed: invalid API key` | Wrong key, revoked key, or key not found | Check the 24-character key and that the account is active |
 | `401` / `403` | Malformed `Authorization` value | Enter `Bearer YOUR_API_KEY` with the space, or use `X-API-Key` |
 | `429 Quota exceeded` | Monthly plan allowance reached | Upgrade the account plan or wait for the next UTC month |
 | Connection closed / `444` | Wrong path, wrong host, or GeoIP block | Use exactly `https://smarty-pants.io/mcp`; no trailing slash |
-| No **Request headers** in the connector dialog | Beta not enabled for your org | Use Claude Code or the `mcp-remote` Desktop bridge |
+| No **Request headers** in the connector dialog | **No sign-in** was chosen while **API key** is offered | Choose **API key** and paste the key there |
 | Connector cannot reach the server | URL is localhost/private, or a redirect | Use the public HTTPS URL; the server must not redirect |
 | `Invalid Host header` / `421` | Proxy forwarded an unexpected `Host` | Ensure NGINX sends `Host $host` and the value is in `SP_MCP_ALLOWED_HOSTS` |
 | `Invalid Origin header` | A client sent an unlisted `Origin` | Add it to `SP_MCP_ALLOWED_ORIGINS` (for example `https://claude.ai,https://claude.com`) |
 | Tools not visible in a chat | Connector not enabled for that conversation | Use **+ → Connectors** and turn on SmartyPants |
 | Claude Code says “url but no type” | Missing `"type": "http"` | Add `"type": "http"` to the entry |
 | `mcp-remote` fails to start | Old Node, `npx` not on PATH, or bad JSON | Install Node 18+, use the absolute `npx` path, validate the JSON, restart fully |
-| Works in Claude Code but not web | Different auth paths | The web connector stores its own header; re-add it with **Request headers** |
+| Works in Claude Code but not web | Different auth paths | The web connector stores its own header; remove it and add it again with **API key** |
 
 ---
 
@@ -266,7 +268,7 @@ Result fields:
 - Revoke and rotate a key if it leaks. Removing the connector or MCP entry does
   not revoke the key.
 - The web connector’s request header is a fixed shared credential. Per-user
-  authentication requires OAuth, which this server does not implement yet.
+  authentication requires OAuth, which this server does not implement.
 - The MCP server does not cache scan results and does not retry POSTs, so usage
   is counted exactly once per scan request.
 - Only `/mcp` is exposed publicly; `/health` and `/ready` are internal probes.
