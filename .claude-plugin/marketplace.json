@@ -1,0 +1,12 @@
+{
+  "name": "smarty-pants-ai",
+  "description": "Link safety for Claude Code from Smarty-Pants.AI",
+  "owner": { "name": "Smarty Pants AI LLC", "email": "ops@smarty-pants.ai" },
+  "plugins": [
+    {
+      "name": "smarty-pants",
+      "source": "./plugins/smarty-pants",
+      "description": "Checks links for phishing and malware risk before Claude opens them"
+    }
+  ]
+}

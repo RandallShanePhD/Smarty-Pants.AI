@@ -68,6 +68,18 @@ This repository is also a Cursor plugin: `.cursor-plugin/plugin.json` describes 
 
 For Cline, ask it to follow [`llms-install.md`](llms-install.md).
 
+### Claude Code Plugin
+
+The [`smarty-pants` plugin](plugins/smarty-pants) checks each link before Claude Code's web fetch tool, or a supported browser tool, opens it. If a link is flagged, Claude Code asks you first. Unlike an MCP tool, it doesn't depend on the model choosing to run it.
+
+```bash
+claude plugin marketplace add RandallShanePhD/Smarty-Pants.AI
+```
+
+```bash
+claude plugin install smarty-pants@smarty-pants-ai
+```
+
 ## Connecting via REST API
 
 Call the REST API directly from any HTTP client, backend service, email gateway, or SOC pipeline using `https://smarty-pants.io` and your `X-API-Key` header.

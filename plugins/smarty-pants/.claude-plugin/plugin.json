@@ -1,0 +1,57 @@
+{
+  "name": "smarty-pants",
+  "version": "0.1.0",
+  "description": "Checks links for phishing and malware risk before Claude opens them",
+  "author": {
+    "name": "Smarty Pants AI LLC",
+    "email": "ops@smarty-pants.ai"
+  },
+  "homepage": "https://smarty-pants.ai",
+  "repository": "https://github.com/RandallShanePhD/Smarty-Pants.AI",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "phishing",
+    "malware",
+    "url",
+    "hooks"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Smarty-Pants.AI API key",
+      "description": "Free key at https://smarty-pants.ai/signup. Leave empty to use the SMARTY_PANTS_API_KEY environment variable.",
+      "sensitive": true
+    },
+    "mode": {
+      "type": "string",
+      "title": "When a link is flagged",
+      "description": "ask = ask you first, block = stop Claude, monitor = only record it",
+      "default": "ask"
+    },
+    "threshold": {
+      "type": "number",
+      "title": "Risk threshold",
+      "description": "Flag links scoring at or above this value, from 0 to 1. Higher means fewer false alarms.",
+      "default": 0.6,
+      "min": 0,
+      "max": 1
+    },
+    "on_error": {
+      "type": "string",
+      "title": "When a check fails",
+      "description": "continue = warn and carry on, ask = ask you first, block = stop Claude",
+      "default": "continue"
+    },
+    "trusted_domains": {
+      "type": "string",
+      "title": "Trusted domains",
+      "description": "Comma-separated domains to skip, such as example.com, *.example.org. These use no scans."
+    }
+  },
+  "network": {
+    "hosts": [
+      "smarty-pants.io"
+    ]
+  }
+}
