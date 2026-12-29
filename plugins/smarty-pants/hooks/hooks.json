@@ -1,0 +1,19 @@
+{
+  "description": "Check links with Smarty-Pants.AI before Claude opens them",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(WebFetch|mcp__.+__(navigate|browser_navigate|fetch))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/check-link.mjs"],
+            "timeout": 10,
+            "statusMessage": "Checking link with Smarty-Pants.AI"
+          }
+        ]
+      }
+    ]
+  }
+}
