@@ -41,7 +41,7 @@ Connect MCP-compatible clients (such as Claude, Gemini, Cursor, or VS Code) dire
 
 ### Available MCP Tools
 
-* **`scan_url`**: Scan a single URL for phishing or malware risk (`url`, plus an optional `temperature` decision threshold from `0.0` to `1.0`; a lower value flags more URLs, a higher value flags fewer).
+* **`scan_url`**: Scan a single URL for phishing or malware risk (`url`, plus an optional `temperature` block threshold from `0.0` to `1.0`; a lower value flags more URLs, a higher value flags fewer).
 * **`scan_urls`**: Scan multiple URLs in a single request (`urls`, plus the same optional `temperature`).
 * **`get_usage`**: Retrieve account monthly usage and remaining plan allowance for a given `year` and `month`.
 
@@ -103,10 +103,14 @@ Example JSON response:
   "probability": 0.987787,
   "malicious_percent": 98.78,
   "is_malicious": true,
-  "threshold": 0.6,
+  "action": "block",
+  "threshold": 0.95,
+  "warn_threshold": 0.8,
   "source": "model"
 }
 ```
+
+Follow `action`: `block` means don't open the link, `warn` means ask a person first, and `allow` means no risk was flagged. `is_malicious` is true only for `block`.
 
 ### Batch URL Scan (`POST /batch`)
 

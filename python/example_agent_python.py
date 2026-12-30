@@ -66,7 +66,12 @@ async def run_agent(urls: list[str]) -> None:
             print(f"{url}: ERROR (no result returned)")
             continue
 
-        decision = "BLOCK" if item.get("is_malicious") else "GO"
+        if item.get("is_malicious"):
+            decision = "BLOCK"
+        elif item.get("action") == "warn":
+            decision = "WARN"  # Ask a person before opening this link.
+        else:
+            decision = "GO"
         risk = item.get("malicious_percent")
         risk_text = f" (risk: {risk:.2f}%)" if isinstance(risk, (int, float)) else ""
         print(f"{url}: {decision}{risk_text}")

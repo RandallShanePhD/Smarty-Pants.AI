@@ -32,6 +32,7 @@ const MCP_SERVER_URL: &str = "https://smarty-pants.io/mcp";
 struct ScanItem {
     url: String,
     is_malicious: Option<bool>,
+    action: Option<String>,
     malicious_percent: Option<f64>,
 }
 
@@ -115,6 +116,8 @@ async fn run_agent(urls: &[&str]) -> Result<()> {
             Some(item) => {
                 let decision = if item.is_malicious.unwrap_or(false) {
                     "BLOCK"
+                } else if item.action.as_deref() == Some("warn") {
+                    "WARN" // Ask a person before opening this link.
                 } else {
                     "GO"
                 };

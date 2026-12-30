@@ -32,6 +32,7 @@ var urls = []string{
 type scanItem struct {
 	URL              string   `json:"url"`
 	IsMalicious      bool     `json:"is_malicious"`
+	Action           string   `json:"action"`
 	MaliciousPercent *float64 `json:"malicious_percent"`
 }
 
@@ -148,6 +149,8 @@ func runAgent(ctx context.Context, targetURLs []string) error {
 		decision := "GO"
 		if item.IsMalicious {
 			decision = "BLOCK"
+		} else if item.Action == "warn" {
+			decision = "WARN" // Ask a person before opening this link.
 		}
 
 		riskText := ""
