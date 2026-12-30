@@ -230,9 +230,11 @@ Result fields:
 
 | Field | Meaning |
 | --- | --- |
-| `is_malicious` | Final decision |
+| `action` | What to do: `block`, `warn` (ask first) or `allow` |
+| `is_malicious` | True only when the action is `block` |
 | `probability` / `malicious_percent` | Model score |
-| `threshold` | Decision threshold used |
+| `threshold` | Block threshold used |
+| `warn_threshold` | Score at which warnings start |
 | `source` | `whitelist`, `blacklist`, or `model` |
 | `matched_rule` | The list rule that matched, when applicable |
 

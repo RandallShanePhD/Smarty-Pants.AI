@@ -86,7 +86,12 @@ async function runAgent(urls) {
       continue;
     }
 
-    const decision = item.is_malicious ? "BLOCK" : "GO";
+    let decision = "GO";
+    if (item.is_malicious) {
+      decision = "BLOCK";
+    } else if (item.action === "warn") {
+      decision = "WARN"; // Ask a person before opening this link.
+    }
     const risk = item.malicious_percent;
     const riskText = typeof risk === "number" ? ` (risk: ${risk.toFixed(2)}%)` : "";
     console.log(`${url}: ${decision}${riskText}`);
